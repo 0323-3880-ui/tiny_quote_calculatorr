@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateLine } from './pricing';
+import { calculateLine, calculateQuote } from './pricing';
 
 describe('calculateLine', () => {
   it('does not discount 99 units', () => {
@@ -49,4 +49,30 @@ describe('calculateLine', () => {
       expect(() => calculateLine(100, quantity)).toThrow(RangeError);
     },
   );
+});
+
+describe('calculateQuote', () => {
+  it('discounts only the qualifying line in a mixed quote', () => {
+    const quote = calculateQuote([
+      { unitPriceCents: 100, quantity: 100 },
+      { unitPriceCents: 200, quantity: 99 },
+    ]);
+
+    expect(quote).toMatchObject({
+      subtotalCents: 29_800,
+      discountCents: 1_000,
+      totalCents: 28_800,
+    });
+    expect(quote.lines[0].discountCents).toBe(1_000);
+    expect(quote.lines[1].discountCents).toBe(0);
+  });
+
+  it('returns zero totals for an empty quote', () => {
+    expect(calculateQuote([])).toEqual({
+      lines: [],
+      subtotalCents: 0,
+      discountCents: 0,
+      totalCents: 0,
+    });
+  });
 });

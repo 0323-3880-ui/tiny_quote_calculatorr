@@ -12,6 +12,16 @@ export interface CalculatedLine {
   discountApplied: boolean;
 }
 
+export interface QuoteTotals {
+  subtotalCents: number;
+  discountCents: number;
+  totalCents: number;
+}
+
+export interface CalculatedQuote extends QuoteTotals {
+  lines: CalculatedLine[];
+}
+
 function assertNonNegativeInteger(value: number, label: string): void {
   if (!Number.isSafeInteger(value) || value < 0) {
     throw new RangeError(`${label} must be a non-negative whole number`);
@@ -41,5 +51,20 @@ export function calculateLine(unitPriceCents: number, quantity: number): Calcula
     discountCents,
     totalCents: subtotalCents - discountCents,
     discountApplied,
+  };
+}
+
+export function calculateQuote(
+  lines: { unitPriceCents: number; quantity: number }[],
+): CalculatedQuote {
+  const calculatedLines = lines.map((line) => calculateLine(line.unitPriceCents, line.quantity));
+  const subtotalCents = calculatedLines.reduce((sum, line) => sum + line.subtotalCents, 0);
+  const discountCents = calculatedLines.reduce((sum, line) => sum + line.discountCents, 0);
+
+  return {
+    lines: calculatedLines,
+    subtotalCents,
+    discountCents,
+    totalCents: subtotalCents - discountCents,
   };
 }
