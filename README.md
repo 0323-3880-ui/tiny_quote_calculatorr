@@ -90,6 +90,49 @@ Files: `src/main.ts`, `src/styles.css`
 - Vitest
 - localStorage, isolated behind `src/storage.ts`
 
+## Run the app
+
+Install dependencies, start the Vite development server, and open the local URL it prints:
+
+```bash
+npm install
+npm run dev
+```
+
+Run the tests with:
+
+```bash
+npm test
+```
+
+Create a production build with:
+
+```bash
+npm run build
+```
+
+## Key decisions and assumptions
+
+- The app uses plain DOM APIs rather than a UI framework to keep the exercise small.
+- The discount applies per product line when quantity is greater than or equal to 100. It does not apply to the whole order.
+- All money is stored as integer cents and displayed in USD.
+- A qualifying line's discount is rounded once per line to the nearest cent using standard `Math.round` behavior.
+- Blank quantities are treated as zero. Negative values, decimals, non-numeric values, and unsafe integers are rejected.
+- Products with zero quantity are valid inputs but are omitted from the quote line display.
+- Saved quotes include an ID, ISO timestamp, product and price snapshots, line calculations, and totals.
+- Saved quotes are stored newest first in localStorage. Missing, corrupt, or malformed data is treated as an empty history.
+
+## What I would do next
+
+- Add a backend and authentication for shared, durable quotes.
+- Make the catalog editable and add customer or quote-name fields.
+- Add edit/delete quote actions, PDF export, configurable currency/tax, and end-to-end browser tests.
+
+## AI tools used
+
+- Claude Code for planning.
+- Codex for AI assistance during implementation.
+
 ## AI tools used
 
 - Claude Code for planning.
