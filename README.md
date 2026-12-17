@@ -89,3 +89,8 @@ Files: `src/main.ts`, `src/styles.css`
 - Plain DOM APIs
 - Vitest
 - localStorage, isolated behind `src/storage.ts`
+
+## AI tools used
+
+- Claude Code for planning.
+- Codex for AI assistance during implementation.
