@@ -122,18 +122,39 @@ npm run build
 - Saved quotes include an ID, ISO timestamp, product and price snapshots, line calculations, and totals.
 - Saved quotes are stored newest first in localStorage. Missing, corrupt, or malformed data is treated as an empty history.
 
+## User flow after running the app
+
+```mermaid
+flowchart TD
+  A[Run the app] --> B[Choose products and enter quantities]
+  B --> C{Are all quantities valid?}
+  C -- No --> D[Fix the highlighted inputs]
+  D --> B
+  C -- Yes --> E[Review line totals and discounts]
+  E --> F{Is at least one product selected?}
+  F -- No --> B
+  F -- Yes --> G[Save the quote]
+  G --> H[Quote is stored in localStorage]
+  H --> I[View the saved quote later]
+```
+
+1. Run the development server and open the local URL.
+2. Select products by entering quantities. Blank quantities count as zero.
+3. Review the running subtotal, per-line discounts, and grand total.
+4. Fix any invalid quantity before saving.
+5. Save the quote once at least one product has a valid quantity.
+6. Refreshing the page keeps saved quotes in the same browser, and the **View** button displays a saved snapshot.
+
 ## What I would do next
 
-- Add a backend and authentication for shared, durable quotes.
-- Make the catalog editable and add customer or quote-name fields.
-- Add edit/delete quote actions, PDF export, configurable currency/tax, and end-to-end browser tests.
+For the next version, I would add a backend and authentication for shared, durable quotes; make the catalog editable; add customer or quote-name fields; add edit/delete actions and PDF export; support configurable currency and tax; and add end-to-end browser tests.
 
 ## AI tools used
 
 - Claude Code for planning.
 - Codex for AI assistance during implementation.
 
-## AI tools used
+## Submission notes
 
-- Claude Code for planning.
-- Codex for AI assistance during implementation.
+This README includes how to run the project, the user flow after launch, future improvements, and where AI tools helped.
+
